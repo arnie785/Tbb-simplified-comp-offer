@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBB — Your Comp Offer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#0b0c10;--surf:#13151b;--surf2:#1a1d25;--line:#252830;
+  --gold:#c9a227;--gs:#e2bc4e;--gd:rgba(201,162,39,.12);
+  --txt:#f0ede6;--txt2:#9097a8;--txt3:#5a6070;
+  --green:#22c78a;--gbg:#0b2219;
+  --blue:#4d9de0;--bbg:#0c1e33;
+  --amber:#e5993c;--abg:#2e1e08;
+  --purple:#9b80f5;--pbg:#1e1638;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);font-family:'DM Sans',system-ui,sans-serif;color:var(--txt);line-height:1.55;-webkit-font-smoothing:antialiased;}
+.page{max-width:860px;margin:0 auto;padding:40px 24px 60px;}
+
+/* logo */
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#8a6b12);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#0b0c10;}
+.logo-name{font-size:17px;font-weight:600;}
+
+/* hero */
+.hero-block{margin-bottom:40px;}
+.hero-block h1{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:10px;}
+.hero-block h1 em{font-style:normal;color:var(--gs);}
+.hero-block p{font-size:16px;color:var(--txt2);max-width:580px;line-height:1.7;}
+
+/* section label */
+.sl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--txt3);margin:0 0 16px;display:flex;align-items:center;gap:10px;}
+.sl::after{content:'';flex:1;height:1px;background:var(--line);}
+
+/* THE BIG 3 TIERS */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:40px;}
+.tier{border-radius:18px;padding:28px 22px;border:2px solid transparent;position:relative;overflow:hidden;}
+.tier-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px;opacity:.7;}
+.tier-pts{font-size:15px;font-weight:600;margin-bottom:6px;}
+.tier-pts span{font-size:28px;font-weight:800;letter-spacing:-.03em;}
+.tier-draw{margin:16px 0 8px;}
+.tier-draw-label{font-size:12px;opacity:.6;margin-bottom:4px;}
+.tier-draw-val{font-size:48px;font-weight:800;letter-spacing:-.04em;line-height:1;}
+.tier-draw-sub{font-size:14px;font-weight:600;margin-top:4px;opacity:.8;}
+.tier-note{font-size:12px;margin-top:16px;opacity:.65;line-height:1.6;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);}
+
+.tier.blue{background:var(--bbg);border-color:rgba(77,157,224,.4);}
+.tier.blue .tier-label{color:var(--blue);}
+.tier.blue .tier-pts span{color:var(--blue);}
+.tier.blue .tier-draw-val{color:var(--blue);}
+.tier.blue .tier-draw-sub{color:var(--blue);}
+
+.tier.amber{background:var(--abg);border-color:rgba(229,153,60,.4);}
+.tier.amber .tier-label{color:var(--amber);}
+.tier.amber .tier-pts span{color:var(--amber);}
+.tier.amber .tier-draw-val{color:var(--amber);}
+.tier.amber .tier-draw-sub{color:var(--amber);}
+
+.tier.purple{background:var(--pbg);border-color:rgba(155,128,245,.4);}
+.tier.purple .tier-label{color:var(--purple);}
+.tier.purple .tier-pts span{color:var(--purple);}
+.tier.purple .tier-draw-val{color:var(--purple);}
+.tier.purple .tier-draw-sub{color:var(--purple);}
+
+.star-badge{position:absolute;top:16px;right:16px;background:var(--gd);border:1px solid rgba(201,162,39,.4);color:var(--gs);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:20px;}
+
+/* simple explainer */
+.explainer{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:40px;}
+.exp-row{display:flex;align-items:flex-start;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);}
+.exp-row:last-child{border-bottom:none;padding-bottom:0;}
+.exp-row:first-child{padding-top:0;}
+.exp-num{width:36px;height:36px;border-radius:50%;background:var(--gd);border:1px solid rgba(201,162,39,.3);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:var(--gs);flex-shrink:0;}
+.exp-body{}
+.exp-title{font-size:15px;font-weight:700;color:var(--txt);margin-bottom:4px;}
+.exp-desc{font-size:13px;color:var(--txt2);line-height:1.65;}
+.exp-desc b{color:var(--txt);}
+
+/* journey steps */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:40px;position:relative;}
+.journey::before{content:'';position:absolute;top:26px;left:calc(12.5% + 6px);right:calc(12.5% + 6px);height:2px;background:linear-gradient(90deg,var(--gd),var(--gold),var(--gd));z-index:0;}
+.jstep{text-align:center;position:relative;z-index:1;padding:0 6px;}
+.jc{width:52px;height:52px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;border:2px solid;}
+.jc.done{background:var(--surf2);border-color:var(--txt3);color:var(--txt3);}
+.jc.now{background:var(--gd);border-color:var(--gold);color:var(--gs);}
+.jc.next{background:var(--surf);border-color:var(--line);color:var(--txt3);}
+.jn{font-size:13px;font-weight:700;color:var(--txt);margin-bottom:3px;}
+.jd{font-size:11px;color:var(--txt3);line-height:1.4;}
+.jtag{font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.05em;margin-top:5px;}
+
+/* how points are earned — simple */
+.earn-simple{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:40px;}
+.earn-card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;}
+.ec-hdr{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--txt);margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.ec-hdr i{font-size:18px;}
+.ec-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;}
+.ec-row:last-child{border-bottom:none;}
+.ec-row .ek{color:var(--txt2);}
+.ec-row .ev{font-weight:700;color:var(--gs);}
+
+/* commission grows */
+.rate-simple{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:40px;}
+.rs{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center;}
+.rs.hi{background:var(--gd);border-color:rgba(201,162,39,.4);}
+.rs-mo{font-size:11px;color:var(--txt3);font-weight:600;margin-bottom:6px;}
+.rs-pct{font-size:24px;font-weight:800;letter-spacing:-.02em;}
+.rs.hi .rs-pct{color:var(--gs);}
+.rs-sub{font-size:11px;color:var(--txt3);margin-top:4px;}
+
+/* big boss simple */
+.bb-simple{background:var(--pbg);border:1px solid rgba(155,128,245,.3);border-radius:16px;padding:24px;margin-bottom:40px;}
+.bb-title{font-size:18px;font-weight:800;color:var(--purple);margin-bottom:6px;}
+.bb-desc{font-size:14px;color:var(--txt2);margin-bottom:20px;line-height:1.6;}
+.bb-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.bbt{background:rgba(155,128,245,.08);border:1px solid rgba(155,128,245,.2);border-radius:12px;padding:14px;text-align:center;}
+.bbt-pts{font-size:12px;color:var(--purple);font-weight:600;margin-bottom:4px;}
+.bbt-val{font-size:28px;font-weight:800;color:var(--purple);letter-spacing:-.02em;}
+.bbt-note{font-size:11px;color:var(--txt3);margin-top:4px;}
+
+/* setter */
+.setter-simple{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:40px;}
+.ss{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px;}
+.ss.gold{background:var(--gd);border-color:rgba(201,162,39,.3);}
+.ss-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--txt3);margin-bottom:6px;}
+.ss.gold .ss-label{color:var(--gs);}
+.ss-val{font-size:22px;font-weight:800;color:var(--gs);letter-spacing:-.02em;}
+.ss-note{font-size:11px;color:var(--txt3);margin-top:5px;line-height:1.5;}
+
+/* detail toggle */
+.detail-toggle{text-align:center;margin-bottom:16px;}
+.toggle-btn{background:var(--surf);border:1px solid var(--line);color:var(--txt2);font-family:inherit;font-size:13px;font-weight:600;padding:10px 24px;border-radius:10px;cursor:pointer;transition:all .15s;}
+.toggle-btn:hover{border-color:var(--gold);color:var(--gs);}
+.detail-section{display:none;}
+.detail-section.open{display:block;}
+
+/* full grid inside detail */
+.track-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.ttab{padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surf);font-size:13px;font-weight:600;cursor:pointer;color:var(--txt2);font-family:inherit;transition:all .15s;}
+.ttab:hover{border-color:var(--gold);}
+.ttab.on{border-color:var(--gold);color:var(--gs);background:var(--gd);}
+.track-note{font-size:12px;color:var(--txt3);margin-bottom:14px;}
+.track-note b{color:var(--gs);}
+.track-panel{display:none;}
+.track-panel.active{display:block;}
+.comp-wrap{overflow-x:auto;margin-bottom:16px;}
+table.comp{width:100%;border-collapse:collapse;font-size:12px;}
+table.comp th{background:var(--surf2);padding:9px 11px;text-align:left;font-size:10px;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);}
+table.comp th:not(:first-child){text-align:right;}
+table.comp td{padding:9px 11px;border-bottom:1px solid var(--line);color:var(--txt2);font-variant-numeric:tabular-nums;}
+table.comp td:not(:first-child){text-align:right;}
+table.comp td.mo{color:var(--txt);font-weight:600;}
+table.comp td.pay{font-weight:700;}
+table.comp td.clr{color:var(--gs);font-weight:700;}
+table.comp td.dim{color:var(--txt3);}
+table.comp tr.shdr td{background:var(--surf2);font-size:10px;font-weight:600;color:var(--txt3);text-transform:uppercase;letter-spacing:.05em;padding:7px 11px;}
+table.comp tr:last-child td{border-bottom:none;}
+
+.foot{text-align:center;font-size:11px;color:var(--txt3);margin-top:40px;padding-top:20px;border-top:1px solid var(--line);}
+
+@media(max-width:680px){
+  .tiers{grid-template-columns:1fr;}
+  .journey{grid-template-columns:1fr 1fr;gap:14px;}
+  .journey::before{display:none;}
+  .earn-simple{grid-template-columns:1fr;}
+  .rate-simple{grid-template-columns:1fr 1fr;}
+  .bb-tiers{grid-template-columns:1fr;}
+  .setter-simple{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- LOGO -->
+<div class="logo">
+  <div class="logo-mark">B</div>
+  <div class="logo-name">The Benefits Boss</div>
+</div>
+
+<!-- HERO -->
+<div class="hero-block">
+  <h1>Work hard.<br>Hit your points.<br><em>Get paid.</em></h1>
+  <p>Here's how your pay works — no mystery, no fine print. Every week you earn points. Your points decide your monthly draw. Your commission grows on top of that as you get better.</p>
+</div>
+
+<!-- STEP 1 EXPLAINER -->
+<div class="sl">It works like this</div>
+<div class="explainer">
+  <div class="exp-row">
+    <div class="exp-num">1</div>
+    <div class="exp-body">
+      <div class="exp-title">You dial. You close. You earn points.</div>
+      <div class="exp-desc">Every hour on the dialer, every deal you close, every ancillary you attach, every review you get — all of it adds up to <b>points</b>. One number. The more you do, the more you earn.</div>
+    </div>
+  </div>
+  <div class="exp-row">
+    <div class="exp-num">2</div>
+    <div class="exp-body">
+      <div class="exp-title">Your points unlock your monthly draw.</div>
+      <div class="exp-desc">Hit <b>1,100 points</b> in a week and you earn a <b>$4,000/mo draw</b>. Hit <b>1,500</b> and it jumps to <b>$5,000/mo</b>. Hit <b>2,000</b> and you're at <b>$6,000/mo</b>. Your floor is in your hands — nobody decides it but you.</div>
+    </div>
+  </div>
+  <div class="exp-row">
+    <div class="exp-num">3</div>
+    <div class="exp-body">
+      <div class="exp-title">Your commission grows on top of your draw.</div>
+      <div class="exp-desc">You always earn <b>20% of gross commission</b>. As you get better at attaching ancillary products, your blended rate grows from <b>40% → 56%</b>. By month 11 you're taking home <b>$10,710/mo</b> in commission — and the draw is already cleared by then.</div>
+    </div>
+  </div>
+  <div class="exp-row">
+    <div class="exp-num">4</div>
+    <div class="exp-body">
+      <div class="exp-title">Once you're past the draw — Big Boss.</div>
+      <div class="exp-desc">When your draw is paid off and you're clearing more than $6k/mo in commission, you graduate to <b>Big Boss</b>. No more floor needed. Now your points multiply every bonus you earn — up to <b>+75%</b> on top.</div>
+    </div>
+  </div>
+</div>
+
+<!-- THE 3 TIERS -->
+<div class="sl">Your draw — you choose your level by how hard you hit it</div>
+<div class="tiers">
+  <div class="tier blue">
+    <div class="tier-label">Level 1</div>
+    <div class="tier-pts">Hit <span>1,100</span> pts/week</div>
+    <div class="tier-draw">
+      <div class="tier-draw-label">Your monthly draw</div>
+      <div class="tier-draw-val">$4,000</div>
+      <div class="tier-draw-sub">$2,000 every 2 weeks</div>
+    </div>
+    <div class="tier-note">This is the entry line. Below 1,100 you're green status only — no check. Hit this every week and your $4k floor is locked.</div>
+  </div>
+  <div class="tier amber">
+    <div class="star-badge">Most common</div>
+    <div class="tier-label">Level 2</div>
+    <div class="tier-pts">Hit <span>1,500</span> pts/week</div>
+    <div class="tier-draw">
+      <div class="tier-draw-label">Your monthly draw</div>
+      <div class="tier-draw-val">$5,000</div>
+      <div class="tier-draw-sub">$2,500 every 2 weeks</div>
+    </div>
+    <div class="tier-note">Push here and stay. More deals, more ancillary, more active time — 1,500 is very doable once you're in your rhythm.</div>
+  </div>
+  <div class="tier purple">
+    <div class="tier-label">Level 3</div>
+    <div class="tier-pts">Hit <span>2,000</span> pts/week</div>
+    <div class="tier-draw">
+      <div class="tier-draw-label">Your monthly draw</div>
+      <div class="tier-draw-val">$6,000</div>
+      <div class="tier-draw-sub">$3,000 every 2 weeks</div>
+    </div>
+    <div class="tier-note">Top of the ladder. Beast mode. This is the max draw floor — and the fastest path to clearing your balance and graduating Big Boss.</div>
+  </div>
+</div>
+
+<!-- YOUR PATH -->
+<div class="sl">Your path from day one</div>
+<div class="journey" style="margin-bottom:40px;">
+  <div class="jstep">
+    <div class="jc done">1</div>
+    <div class="jn">Boss Prep</div>
+    <div class="jd">Set deals, earn setter fees, get to 10 state licenses</div>
+  </div>
+  <div class="jstep">
+    <div class="jc done">2</div>
+    <div class="jn">Boss Academy</div>
+    <div class="jd">2-week closer school. Pass the live audition.</div>
+    <div class="jtag">Draw turns on here</div>
+  </div>
+  <div class="jstep">
+    <div class="jc now">3</div>
+    <div class="jn">Lil Boss</div>
+    <div class="jd">Hit your points. Earn your draw. Pay it down.</div>
+    <div class="jtag">← You start here</div>
+  </div>
+  <div class="jstep">
+    <div class="jc next">4</div>
+    <div class="jn">Big Boss</div>
+    <div class="jd">Draw cleared. Commission only. Points multiply your bonuses.</div>
+  </div>
+</div>
+
+<!-- HOW YOU EARN POINTS -->
+<div class="sl">What earns you points</div>
+<div class="earn-simple">
+  <div class="earn-card">
+    <div class="ec-hdr"><i class="ti ti-clock" style="color:var(--blue);" aria-hidden="true"></i>Active time & consistency</div>
+    <div class="ec-row"><span class="ek">Every active hour on the dialer</span><span class="ev">10 pts</span></div>
+    <div class="ec-row"><span class="ek">6 productive days in a week</span><span class="ev">+100 pts</span></div>
+    <div class="ec-row"><span class="ek" style="font-size:11px;color:var(--txt3);">Productive = active time + at least 1 close that day</span><span></span></div>
+  </div>
+  <div class="earn-card">
+    <div class="ec-hdr"><i class="ti ti-trending-up" style="color:var(--amber);" aria-hidden="true"></i>Closed deals</div>
+    <div class="ec-row"><span class="ek">Deal under $300 AP</span><span class="ev">50 pts</span></div>
+    <div class="ec-row"><span class="ek">Deal $300 – $700 AP</span><span class="ev">75 pts</span></div>
+    <div class="ec-row"><span class="ek">Deal $700+ AP</span><span class="ev">100 pts</span></div>
+  </div>
+  <div class="earn-card">
+    <div class="ec-hdr"><i class="ti ti-heart-handshake" style="color:var(--green);" aria-hidden="true"></i>Ancillary attach</div>
+    <div class="ec-row"><span class="ek">CI / Life / Accident over $50</span><span class="ev">25 pts</span></div>
+    <div class="ec-row"><span class="ek">CI / Life / Accident over $100</span><span class="ev">50 pts</span></div>
+    <div class="ec-row"><span class="ek">CI / Life / Accident over $200</span><span class="ev">100 pts</span></div>
+    <div class="ec-row"><span class="ek">CI / Life / Accident over $300</span><span class="ev">150 pts</span></div>
+    <div class="ec-row"><span class="ek">Dental attached</span><span class="ev">10 pts</span></div>
+  </div>
+  <div class="earn-card">
+    <div class="ec-hdr"><i class="ti ti-star" style="color:var(--purple);" aria-hidden="true"></i>Calls, referrals & reviews</div>
+    <div class="ec-row"><span class="ek">Call scored 90%+</span><span class="ev">10 pts</span></div>
+    <div class="ec-row"><span class="ek">Call scored 95%+</span><span class="ev">15 pts</span></div>
+    <div class="ec-row"><span class="ek">All calls 95%+ (clean sheet)</span><span class="ev">+20 bonus</span></div>
+    <div class="ec-row"><span class="ek">Referral lead (capped at 150)</span><span class="ev">10 pts</span></div>
+    <div class="ec-row"><span class="ek">Referral that closes</span><span class="ev">50 pts</span></div>
+    <div class="ec-row"><span class="ek">Google review / FB post</span><span class="ev">5 / 50 pts</span></div>
+  </div>
+</div>
+
+<!-- COMMISSION GROWS -->
+<div class="sl">Your commission rate grows as you get better</div>
+<div class="rate-simple">
+  <div class="rs"><div class="rs-mo">Mo 1–3</div><div class="rs-pct" style="color:var(--txt2);">40%</div><div class="rs-sub">Learning phase</div></div>
+  <div class="rs"><div class="rs-mo">Mo 4–6</div><div class="rs-pct" style="color:var(--blue);">43%</div><div class="rs-sub">Building habits</div></div>
+  <div class="rs"><div class="rs-mo">Mo 7–9</div><div class="rs-pct" style="color:var(--amber);">48%</div><div class="rs-sub">Getting good</div></div>
+  <div class="rs"><div class="rs-mo">Mo 10–12</div><div class="rs-pct" style="color:var(--green);">54%</div><div class="rs-sub">Elite level</div></div>
+  <div class="rs hi"><div class="rs-mo">Mo 13+</div><div class="rs-pct">56%</div><div class="rs-sub">Big Boss 🔥</div></div>
+</div>
+
+<!-- BIG BOSS -->
+<div class="sl">Big Boss — your bonuses multiply</div>
+<div class="bb-simple">
+  <div class="bb-title">Once you graduate Big Boss, points multiply every bonus you earn.</div>
+  <div class="bb-desc">Draw is cleared. You're earning $6k+ in commission on your own. Now hit your points AND maintain $100k AP — and watch every bonus pay more.</div>
+  <div class="bb-tiers">
+    <div class="bbt"><div class="bbt-pts">1,100 pts/week</div><div class="bbt-val">+25%</div><div class="bbt-note">Every bonus pays 25% more</div></div>
+    <div class="bbt"><div class="bbt-pts">1,500 pts/week</div><div class="bbt-val">+50%</div><div class="bbt-note">Every bonus pays 50% more</div></div>
+    <div class="bbt"><div class="bbt-pts">2,000 pts/week</div><div class="bbt-val">+75%</div><div class="bbt-note">Every bonus pays 75% more</div></div>
+  </div>
+</div>
+
+<!-- SETTER -->
+<div class="sl">Before the draw — what you earn in Boss Prep</div>
+<div class="setter-simple">
+  <div class="ss"><div class="ss-label">Health bundle set</div><div class="ss-val">$60</div><div class="ss-note">Per set you book that closes</div></div>
+  <div class="ss"><div class="ss-label">Life set</div><div class="ss-val">$40</div><div class="ss-note">Per set you book that closes</div></div>
+  <div class="ss"><div class="ss-label">Dental bundle set</div><div class="ss-val">$30</div><div class="ss-note">Per set you book that closes</div></div>
+  <div class="ss gold"><div class="ss-label">Milestone bonus</div><div class="ss-val">$250</div><div class="ss-note">Every 10 of your sets that convert to a closed deal</div></div>
+  <div class="ss"><div class="ss-label">License trade-in</div><div class="ss-val">Up to $100</div><div class="ss-note">Apply setter fees toward state licenses to hit 10 states faster</div></div>
+  <div class="ss" style="background:var(--surf2);"><div class="ss-label" style="color:var(--amber);">To enter Boss Academy</div><div class="ss-val" style="color:var(--amber);font-size:16px;">12 hrs + 10 states</div><div class="ss-note">Both required. Draw does not activate until you graduate Academy.</div></div>
+</div>
+
+<!-- DETAIL TOGGLE -->
+<div class="detail-toggle">
+  <button class="toggle-btn" onclick="toggleDetail(this)">
+    <i class="ti ti-chevron-down" style="vertical-align:-2px;margin-right:6px;" aria-hidden="true"></i>Show full month-by-month comp grid
+  </button>
+</div>
+<div class="detail-section" id="detail-section">
+  <div class="sl">Full comp grid — pick your draw track</div>
+  <div class="track-tabs">
+    <button class="ttab" onclick="showTrack('4k',this)">$4k — 1,100 pts/wk</button>
+    <button class="ttab on" onclick="showTrack('5k',this)">$5k — 1,500 pts/wk</button>
+    <button class="ttab" onclick="showTrack('6k',this)">$6k — 2,000 pts/wk</button>
+  </div>
+  <div class="track-panel" id="track-4k">
+    <div class="track-note">Hit <b>1,100 pts/week</b> → <b>$4,000/mo draw</b> · Clears month 7 · Peak balance $3,600</div>
+    <div class="comp-wrap"><table class="comp">
+      <thead><tr><th>Mo</th><th>AP target</th><th>Blended rate</th><th>Gross comm</th><th>Your 20%</th><th>Draw</th><th>Take home</th><th>Balance</th></tr></thead>
+      <tbody>
+        <tr class="shdr"><td colspan="8">Mo 1–3 · $35k AP</td></tr>
+        <tr><td class="mo">M1</td><td>$35,000</td><td>40.0%</td><td>$14,000</td><td>$2,800</td><td>$4,000</td><td class="pay" style="color:var(--blue);">$4,000</td><td>$1,200</td></tr>
+        <tr><td class="mo">M2</td><td>$35,000</td><td>40.0%</td><td>$14,000</td><td>$2,800</td><td>$4,000</td><td class="pay" style="color:var(--blue);">$4,000</td><td>$2,400</td></tr>
+        <tr><td class="mo">M3</td><td>$35,000</td><td>40.0%</td><td>$14,000</td><td>$2,800</td><td>$4,000</td><td class="pay" style="color:var(--blue);">$4,000</td><td>$3,600</td></tr>
+        <tr class="shdr"><td colspan="8">Mo 4–6 · $50k AP</td></tr>
+        <tr><td class="mo">M4</td><td>$50,000</td><td>43.0%</td><td>$21,500</td><td>$4,300</td><td>$4,000</td><td class="pay" style="color:var(--blue);">$4,000</td><td>$3,300</td></tr>
+        <tr><td class="mo">M5</td><td>$50,000</td><td>43.0%</td><td>$21,500</td><td>$4,300</td><td>$4,000</td><td class="pay" style="color:var(--blue);">$4,000</td><td>$3,000</td></tr>
+        <tr><td class="mo">M6</td><td>$50,000</td><td>43.0%</td><td>$21,500</td><td>$4,300</td><td>$4,000</td><td class="pay" style="color:var(--blue);">$4,000</td><td>$2,700</td></tr>
+        <tr class="shdr"><td colspan="8">Mo 7 · $75k AP · Draw clears</td></tr>
+        <tr><td class="mo">M7</td><td>$75,000</td><td>47.9%</td><td>$35,925</td><td>$7,185</td><td>$4,000</td><td class="pay" style="color:var(--green);">$4,485</td><td class="clr">CLEARED</td></tr>
+        <tr><td class="mo">M8+</td><td>$75,000</td><td>47.9%</td><td>$35,925</td><td>$7,185</td><td class="dim">—</td><td class="pay" style="color:var(--green);">$7,185</td><td class="dim">$0</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="track-panel active" id="track-5k">
+    <div class="track-note">Hit <b>1,500 pts/week</b> → <b>$5,000/mo draw</b> · Clears month 10 · Peak balance $8,700</div>
+    <div class="comp-wrap"><table class="comp">
+      <thead><tr><th>Mo</th><th>AP target</th><th>Blended rate</th><th>Gross comm</th><th>Your 20%</th><th>Draw</th><th>Take home</th><th>Balance</th></tr></thead>
+      <tbody>
+        <tr class="shdr"><td colspan="8">Mo 1–3 · $35k AP</td></tr>
+        <tr><td class="mo">M1</td><td>$35,000</td><td>40.0%</td><td>$14,000</td><td>$2,800</td><td>$5,000</td><td class="pay" style="color:var(--amber);">$5,000</td><td>$2,200</td></tr>
+        <tr><td class="mo">M2</td><td>$35,000</td><td>40.0%</td><td>$14,000</td><td>$2,800</td><td>$5,000</td><td class="pay" style="color:var(--amber);">$5,000</td><td>$4,400</td></tr>
+        <tr><td class="mo">M3</td><td>$35,000</td><td>40.0%</td><td>$14,000</td><td>$2,800</td><td>$5,000</td><td class="pay" style="color:var(--amber);">$5,000</td><td>$6,600</td></tr>
+        <tr class="shdr"><td colspan="8">Mo 4–6 · $50k AP</td></tr>
+        <tr><td class="mo">M4</td><td>$50,000</td><td>43.0%</td><td>$21,500</td><td>$4,300</td><td>$5,000</td><td class="pay" style="color:var(--amber);">$5,000</td><td>$7,300</td></tr>
+        <tr><td class="mo">M5</td><td>$50,000</td><td>43.0%</td><td>$21,500</td><td>$4,300</td><td>$5,000</td><td class="pay" style="color:var(--amber);">$5,000</td><td>$8,000</td></tr>
+        <tr><td class="mo">M6</td><td>$50,000</td><td>43.0%</td><td>$21,500</td><td>$4,300</td><td>$5,000</td><td class="pay" style="color:var(--amber);">$5,000</td><td>$8,700</td></tr>
+        <tr class="shdr"><td colspan="8">Mo 7–9 · $75k AP</td></tr>
+        <tr><td class="mo">M7</td><td>$75,000</td><td>47.9%</td><td>$35,925</td><td>$7,185</td><td>$5,000</td><td class="pay" style="color:var(--amber);">$5,000</td><td>$6,515</td></tr>
+        <tr><td class="mo">M8</td><td>$75,000</td><td>47.9%</td><td>$35,925</td><td>$7,185</td><td>$5,000</td><td class="pay" style="color:var(--amber);">$5,000</td><td>$4,330</td></tr>
+        <tr><td class="mo">M9</td><td>$75,000</td><td>47.9%</td><td>$35,925</td><td>$7,185</td><td>$5,000</td><td class="pay" style="color:var(--amber);">$5,000</td><td>$2,145</td></tr>
+        <tr class="shdr"><td colspan="8">Mo 10–12 · $100k AP · Draw clears M10</td></tr>
+        <tr><td class="mo">M10</td><td>$100,000</td><td>53.5%</td><td>$53,550</td><td>$10,710</td><td>$5,000</td><td class="pay" style="color:var(--green);">$8,565</td><td class="clr">CLEARED</td></tr>
+        <tr><td class="mo">M11</td><td>$100,000</td><td>53.5%</td><td>$53,550</td><td>$10,710</td><td class="dim">—</td><td class="pay" style="color:var(--green);">$10,710</td><td class="dim">$0</td></tr>
+        <tr><td class="mo">M12</td><td>$100,000</td><td>53.5%</td><td>$53,550</td><td>$10,710</td><td class="dim">—</td><td class="pay" style="color:var(--green);">$10,710</td><td class="dim">$0</td></tr>
+        <tr class="shdr"><td colspan="8">Mo 13+ · Big Boss</td></tr>
+        <tr><td class="mo">M13+</td><td>$100,000</td><td>56.2%</td><td>$56,200</td><td>$11,240</td><td class="dim">—</td><td class="pay" style="color:var(--purple);">$11,240+</td><td class="dim">Big Boss</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="track-panel" id="track-6k">
+    <div class="track-note">Hit <b>2,000 pts/week</b> → <b>$6,000/mo draw</b> · Clears month 12 · Peak balance $14,700</div>
+    <div class="comp-wrap"><table class="comp">
+      <thead><tr><th>Mo</th><th>AP target</th><th>Blended rate</th><th>Gross comm</th><th>Your 20%</th><th>Draw</th><th>Take home</th><th>Balance</th></tr></thead>
+      <tbody>
+        <tr class="shdr"><td colspan="8">Mo 1–3 · $35k AP</td></tr>
+        <tr><td class="mo">M1</td><td>$35,000</td><td>40.0%</td><td>$14,000</td><td>$2,800</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$3,200</td></tr>
+        <tr><td class="mo">M2</td><td>$35,000</td><td>40.0%</td><td>$14,000</td><td>$2,800</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$6,400</td></tr>
+        <tr><td class="mo">M3</td><td>$35,000</td><td>40.0%</td><td>$14,000</td><td>$2,800</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$9,600</td></tr>
+        <tr class="shdr"><td colspan="8">Mo 4–6 · $50k AP</td></tr>
+        <tr><td class="mo">M4</td><td>$50,000</td><td>43.0%</td><td>$21,500</td><td>$4,300</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$11,300</td></tr>
+        <tr><td class="mo">M5</td><td>$50,000</td><td>43.0%</td><td>$21,500</td><td>$4,300</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$13,000</td></tr>
+        <tr><td class="mo">M6</td><td>$50,000</td><td>43.0%</td><td>$21,500</td><td>$4,300</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$14,700</td></tr>
+        <tr class="shdr"><td colspan="8">Mo 7–9 · $75k AP</td></tr>
+        <tr><td class="mo">M7</td><td>$75,000</td><td>47.9%</td><td>$35,925</td><td>$7,185</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$13,515</td></tr>
+        <tr><td class="mo">M8</td><td>$75,000</td><td>47.9%</td><td>$35,925</td><td>$7,185</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$12,330</td></tr>
+        <tr><td class="mo">M9</td><td>$75,000</td><td>47.9%</td><td>$35,925</td><td>$7,185</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$11,145</td></tr>
+        <tr class="shdr"><td colspan="8">Mo 10–12 · $100k AP</td></tr>
+        <tr><td class="mo">M10</td><td>$100,000</td><td>53.5%</td><td>$53,550</td><td>$10,710</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$6,435</td></tr>
+        <tr><td class="mo">M11</td><td>$100,000</td><td>53.5%</td><td>$53,550</td><td>$10,710</td><td>$6,000</td><td class="pay" style="color:var(--purple);">$6,000</td><td>$1,725</td></tr>
+        <tr><td class="mo">M12</td><td>$100,000</td><td>53.5%</td><td>$53,550</td><td>$10,710</td><td>$6,000</td><td class="pay" style="color:var(--green);">$8,985</td><td class="clr">CLEARED</td></tr>
+        <tr class="shdr"><td colspan="8">Mo 13+ · Big Boss</td></tr>
+        <tr><td class="mo">M13+</td><td>$100,000</td><td>56.2%</td><td>$56,200</td><td>$11,240</td><td class="dim">—</td><td class="pay" style="color:var(--purple);">$11,240+</td><td class="dim">Big Boss</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
+
+<div class="foot">The Benefits Boss · For hired applicants only · Figures are projections based on hitting weekly points and monthly AP targets.</div>
+</div>
+
+<script>
+function showTrack(id,btn){
+  document.querySelectorAll('.track-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ttab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('track-'+id).classList.add('active');
+  btn.classList.add('on');
+}
+function toggleDetail(btn){
+  const sec=document.getElementById('detail-section');
+  const open=sec.classList.toggle('open');
+  btn.innerHTML=open
+    ? '<i class="ti ti-chevron-up" style="vertical-align:-2px;margin-right:6px;"></i>Hide full comp grid'
+    : '<i class="ti ti-chevron-down" style="vertical-align:-2px;margin-right:6px;"></i>Show full month-by-month comp grid';
+}
+</script>
+</body>
+</html>
